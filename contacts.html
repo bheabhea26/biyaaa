@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bhea's Website - Contacts</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Orbitron:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Reset */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #fff;
+      color: #333;
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    /* Stars */
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: #ff69b4;
+      border-radius: 50%;
+      opacity: 0.7;
+      animation: twinkle 2s infinite alternate;
+    }
+    @keyframes twinkle {
+      0% { transform: scale(1); opacity: 0.3; }
+      50% { transform: scale(1.5); opacity: 1; }
+      100% { transform: scale(1); opacity: 0.3; }
+    }
+
+    /* Header */
+    header {
+      background: #ffe4e1;
+      padding: 50px 20px 20px;
+      border-bottom: 2px solid #ff69b4;
+    }
+    header h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 40px;
+      color: #ff69b4;
+    }
+
+    /* Navigation */
+    nav {
+      margin-top: 20px;
+    }
+    .nav-btn {
+      display: inline-block;
+      margin: 8px;
+      padding: 12px 28px;
+      background: linear-gradient(135deg, #ff69b4, #ff1493);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-family: 'Orbitron', sans-serif;
+      box-shadow: 0 0 8px #ff69b4;
+      transition: 0.3s;
+    }
+    .nav-btn:hover {
+      background: #ffc0cb;
+      color: #ff1493;
+      transform: translateY(-3px);
+    }
+
+    /* Contact Section */
+    section.contact-info {
+      max-width: 600px;
+      margin: 40px auto;
+      background: #ff69b4;
+      color: #fff;
+      padding: 30px 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px #ff69b4;
+    }
+    section.contact-info p {
+      margin-bottom: 15px;
+      font-size: 1.1rem;
+    }
+    section.contact-info p strong {
+      color: #ffe4e1;
+    }
+
+    /* Footer */
+    footer {
+      background: #ffe4e1;
+      padding: 20px;
+      border-top: 2px solid #ff69b4;
+      font-family: 'Orbitron', sans-serif;
+      color: #ff69b4;
+      margin-top: 40px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header h1 { font-size: 30px; }
+      section.contact-info { padding: 25px 15px; }
+    }
+    @media (max-width: 480px) {
+      header h1 { font-size: 24px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<script>
+  // Generate star background
+  for(let i = 0; i < 50; i++){
+    const star = document.createElement('div');
+    star.className = 'star';
+    star.style.top = Math.random()*100 + '%';
+    star.style.left = Math.random()*100 + '%';
+    const size = Math.random() * 3 + 1;
+    star.style.width = star.style.height = size + 'px';
+    star.style.animationDuration = (Math.random() * 2 + 1) + 's';
+    document.body.appendChild(star);
+  }
+</script>
+
+<header>
+  <h1>Contacts</h1>
+  <nav>
+    <a href="index.html" class="nav-btn">Home</a>
+    <a href="about.html" class="nav-btn">About Me</a>
+    <a href="contacts.html" class="nav-btn">Contacts</a>
+    <a href="goals.html" class="nav-btn">Goals</a>
+    <a href="envi.html" class="nav-btn">Environment</a>
+    <a href="future.html" class="nav-btn">Future Me</a>
+    <a href="thankyou.html" class="nav-btn">Thank You</a>
+  </nav>
+</header>
+
+<section class="contact-info">
+  <p><strong>Facebook Account:</strong> Bhea Helera</p>
+  <p><strong>Gmail Account:</strong> helerabhea28@gmail.com</p>
+  <p><strong>Cellphone Number:</strong> 09763726011</p>
+</section>
+
+<footer>
+  © 2026 Bhea's Website 💗
+</footer>
+
+</body>
+</html>

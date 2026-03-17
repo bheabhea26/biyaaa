@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bhea's Website - Home</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Orbitron:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* Body */
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #fff;
+      color: #333;
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    /* Stars background */
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: #ff69b4;
+      border-radius: 50%;
+      opacity: 0.7;
+      animation: twinkle 2s infinite alternate;
+    }
+    @keyframes twinkle {
+      0% { transform: scale(1); opacity: 0.3; }
+      50% { transform: scale(1.5); opacity: 1; }
+      100% { transform: scale(1); opacity: 0.3; }
+    }
+
+    /* Header */
+    header {
+      background: #ffe4e1;
+      padding: 50px 20px 20px;
+      border-bottom: 2px solid #ff69b4;
+      text-align: center;
+    }
+    header h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 40px;
+      color: #ff69b4;
+    }
+
+    /* Navigation */
+    nav {
+      margin-top: 20px;
+    }
+    .nav-btn {
+      display: inline-block;
+      margin: 8px;
+      padding: 12px 28px;
+      background: linear-gradient(135deg, #ff69b4, #ff1493);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-family: 'Orbitron', sans-serif;
+      box-shadow: 0 0 8px #ff69b4;
+      transition: background 0.3s, color 0.3s, transform 0.3s;
+    }
+    .nav-btn:hover,
+    .nav-btn:focus {
+      background: #ffc0cb;
+      color: #ff1493;
+      transform: translateY(-3px);
+      outline: none;
+    }
+
+    /* Carousel Section */
+    .carousel {
+      position: relative;
+      max-width: 600px;
+      margin: 40px auto;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 0 20px #ff69b4;
+      background: #fff0f0;
+    }
+
+    .carousel-slide {
+      display: none;
+      width: 100%;
+      padding-bottom: 66%; /* 3:2 ratio */
+      position: relative;
+    }
+    .carousel-slide img {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+      transition: transform 0.4s ease;
+    }
+    .carousel-slide.active {
+      display: block;
+    }
+    .carousel-slide:hover img {
+      transform: scale(1.05);
+    }
+
+    /* Carousel Arrows */
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 2rem;
+      color: #ff0000;
+      background: rgba(255,255,255,0.8);
+      width: 40px;
+      height: 40px;
+      line-height: 40px;
+      border-radius: 50%;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: 0 0 8px #ff4d4d;
+      z-index: 10;
+      transition: background 0.3s, color 0.3s;
+    }
+    .carousel-arrow:hover {
+      background: #ff4d4d;
+      color: #fff;
+    }
+    .carousel-arrow.left {
+      left: 10px;
+    }
+    .carousel-arrow.right {
+      right: 10px;
+    }
+
+    /* Footer */
+    footer {
+      background: #ffe4e1;
+      padding: 20px;
+      border-top: 2px solid #ff69b4;
+      margin-top: 40px;
+      text-align: center;
+      font-family: 'Orbitron', sans-serif;
+      color: #ff69b4;
+      font-size: 0.9rem;
+      user-select: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .carousel { max-width: 90%; }
+      header h1 { font-size: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+<script>
+  // Stars background
+  for (let i = 0; i < 50; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    star.style.top = Math.random() * 100 + '%';
+    star.style.left = Math.random() * 100 + '%';
+    const size = Math.random() * 3 + 1;
+    star.style.width = star.style.height = size + 'px';
+    star.style.animationDuration = (Math.random() * 2 + 1) + 's';
+    document.body.appendChild(star);
+  }
+</script>
+
+<header>
+  <h1>Home 💗</h1>
+  <nav role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav-btn">Home</a>
+    <a href="about.html" class="nav-btn">About Me</a>
+    <a href="contacts.html" class="nav-btn">Contacts</a>
+    <a href="goals.html" class="nav-btn">Goals</a>
+    <a href="envi.html" class="nav-btn">Environment</a>
+    <a href="future.html" class="nav-btn">Future Me</a>
+    <a href="thankyou.html" class="nav-btn">Thank You</a>
+  </nav>
+</header>
+
+<!-- Carousel Section -->
+<div class="carousel">
+  <div class="carousel-slide active"><img src="image1.jpg" alt="Gallery Image 1"></div>
+  <div class="carousel-slide"><img src="image2.jpg" alt="Gallery Image 2"></div>
+  <div class="carousel-slide"><img src="image3.jpg" alt="Gallery Image 3"></div>
+  <div class="carousel-slide"><img src="image4.jpg" alt="Gallery Image 4"></div>
+  <div class="carousel-slide"><img src="image5.jpg" alt="Gallery Image 5"></div>
+  <div class="carousel-slide"><img src="image6.jpg" alt="Gallery Image 6"></div>
+  <div class="carousel-slide"><img src="image7.jpg" alt="Gallery Image 7"></div>
+  <div class="carousel-slide"><img src="image8.jpg" alt="Gallery Image 8"></div>
+ 
+  <div class="carousel-arrow left" id="prev">&#10094;</div>
+  <div class="carousel-arrow right" id="next">&#10095;</div>
+</div>
+
+<footer>
+  © 2026 Bhea's Website 💗
+</footer>
+
+<script>
+  // Carousel functionality
+  const slides = document.querySelectorAll('.carousel-slide');
+  const prevBtn = document.getElementById('prev');
+  const nextBtn = document.getElementById('next');
+  let currentIndex = 0;
+
+  function showSlide(index) {
+    slides.forEach((slide, i) => slide.classList.toggle('active', i === index));
+  }
+
+  prevBtn.addEventListener('click', () => {
+    currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+    showSlide(currentIndex);
+  });
+
+  nextBtn.addEventListener('click', () => {
+    currentIndex = (currentIndex + 1) % slides.length;
+    showSlide(currentIndex);
+  });
+</script>
+
+</body>
+</html>
